@@ -1,0 +1,24 @@
+{
+  "name": "saas-restaurante-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --prefix apps/api run start:dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:db": "docker compose up -d db || echo '\u001b[33m⚠️ Docker not found or unavailable — skipping database auto-start. PostgreSQL must be running for full API functionality.\u001b[0m'",
+    "dev:migrate": "node scripts/wait-and-migrate.js",
+    "dev": "node scripts/run-dev.js",
+    "dev:full": "npm run dev",
+    "build:api": "npm --prefix apps/api run build",
+    "build:web": "npm --prefix apps/web run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "wait-port": "^1.1.0"
+    }
+  }
